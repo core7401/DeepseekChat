@@ -1,0 +1,36 @@
+services:
+  deepseek:
+    build:
+      context: ./DeepseekChat
+      dockerfile: Dockerfile
+    container_name: deepseek
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=deepseek_chat;Username=deepseek;Password=deepseek_pw
+      Ollama__BaseUrl: http://host.docker.internal:11434
+      Ollama__Model: deepseek-llm:latest
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - deepseek_uploads:/app/App_Data/uploads
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16
+    container_name: deepseek-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: deepseek_chat
+      POSTGRES_USER: deepseek
+      POSTGRES_PASSWORD: deepseek_pw
+    ports:
+      - "5432:5432"
+    volumes:
+      - deepseek_pgdata:/var/lib/postgresql/data
+
+volumes:
+  deepseek_pgdata:
+  deepseek_uploads:

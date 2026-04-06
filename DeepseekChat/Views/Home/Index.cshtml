@@ -1,0 +1,51 @@
+﻿@model DeepseekChat.Models.ChatPageViewModel
+@{
+    ViewData["Title"] = "Deepseek Chat";
+}
+
+<section class="chat-shell" data-default-model="@Model.DefaultModel">
+    <aside class="chat-sidebar">
+        <h1>Deepseek</h1>
+        <p>Prompt + documents, avec historique stocke dans PostgreSQL.</p>
+        <div>
+            <div class="sidebar-headline">
+                <h2>Conversations</h2>
+                <button id="newConversationButton" type="button">Nouveau</button>
+            </div>
+            <ul id="conversationsList" class="conversations-list"></ul>
+            <div class="conversation-actions">
+                <button id="renameConversationButton" type="button">Renommer</button>
+                <button id="deleteConversationButton" type="button">Supprimer</button>
+            </div>
+        </div>
+        <div>
+            <h2>Documents recus</h2>
+            <ul id="documentsList" class="docs-list"></ul>
+        </div>
+    </aside>
+
+    <div class="chat-main">
+        <div class="chat-main-header">
+            <h2 id="conversationTitle">Nouveau chat</h2>
+        </div>
+        <div id="messages" class="messages"></div>
+
+        <form id="chatForm" class="chat-form" enctype="multipart/form-data">
+            <label for="prompt">Ton prompt</label>
+            <textarea id="prompt" name="prompt" rows="4" placeholder="Ex: Analyse ces fichiers et fais-moi un resume actionnable"></textarea>
+
+            <div class="chat-form-row">
+                <div>
+                    <label for="model">Modele Ollama</label>
+                    <input id="model" name="model" type="text" value="@Model.DefaultModel" />
+                </div>
+                <div>
+                    <label for="files">Documents</label>
+                    <input id="files" name="files" type="file" multiple />
+                </div>
+            </div>
+
+            <button id="submitButton" type="submit">Envoyer a Deepseek</button>
+        </form>
+    </div>
+</section>
